@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>railTicketSim | Purchased</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #f4f6f8;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .header {
+            background-color: #ec0016;
+            color: white;
+            padding: 20px 40px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .card {
+            width: 600px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: #e6ffe6;
+            color: #2e7d32;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .row {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .uuid {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ec0016;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            padding: 14px;
+            background-color: #ec0016;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #b80012;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    Подтверждение покупки
+</div>
+
+<div class="container">
+    <div class="card">
+
+        <div class="card-header">
+            ✅ Билет успешно куплен!
+        </div>
+
+        <hr>
+
+        <div style="
+    margin-top:20px;
+    padding:15px;
+    background-color:#fff8e1;
+    border-left:5px solid #ec0016;
+    border-radius:6px;
+    font-size:15px;
+">
+            📱 <b>Важно:</b><br>
+            Сохраните этот билет или сделайте скриншот.<br>
+            Покажите номер бронирования проводнику при проверке.
+        </div>
+
+        <a href="/" class="btn">На главную</a>
+
+        <div class="card-body">
+            <div style="text-align: center;">
+                <img alt="Barcode Generator TEC-IT"
+                     th:src="@{https://barcode.tec-it.com/barcode.ashx(
+                       data=${'http://192.168.1.5:8080/validator/' + purchase.getUuid()},
+                       code='QRCode',
+                       eclevel='L'
+                   )}"/>
+            </div>
+            <div class="row">
+                <span class="label">Номер бронирования:</span><br>
+                <span class="uuid"
+                      th:text="${purchase.getUuid()}"></span>
+            </div>
+
+            <hr>
+
+            <div class="row">
+                <span class="label">Пассажир:</span>
+                <span th:text="${purchase.getName()}"></span>
+            </div>
+
+            <div class="row">
+                <span class="label">Паспорт:</span>
+                <span th:text="${purchase.getPassport()}"></span>
+            </div>
+
+            <hr>
+
+            <div class="row">
+                <span class="label">Поезд:</span>
+                <span th:text="${purchase.getRoute().getTrainNumber()}"></span>
+            </div>
+
+            <div class="row">
+                <span class="label">Маршрут:</span>
+                <span th:text="${purchase.getRoute().getFrom()}"></span>
+                →
+                <span th:text="${purchase.getRoute().getTo()}"></span>
+            </div>
+
+            <div class="row">
+                <span class="label">Расстояние:</span>
+                <span th:text="${purchase.getRoute().getDistance()} + ' km'"></span>
+            </div>
+
+            <div class="row price">
+                <span class="label">Цена:</span>
+                <span th:text="${purchase.getRoute().getPrice()} + ' €'"></span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
