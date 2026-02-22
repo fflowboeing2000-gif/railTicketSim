@@ -120,7 +120,7 @@
             <div style="text-align: center;">
                 <img alt="Barcode Generator TEC-IT"
                      th:src="@{https://barcode.tec-it.com/barcode.ashx(
-                       data=${'http://192.168.1.5:8080/validator/' + purchase.getUuid()},
+                       data=${'http://railticketsim-production.up.railway.app/validator/' + purchase.getUuid()},
                        code='QRCode',
                        eclevel='L'
                    )}"/>
